@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TVK Member Portal</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    
+    <!-- Background Ambient Glow Spots -->
+    <div class="ambient-glow"></div>
+    <div class="ambient-glow-2"></div>
+
+    <!-- Splash Screen / Preloader -->
+    <div id="preloader">
+        <div class="preloader-logo">
+            <svg viewBox="0 0 24 24">
+                <path d="M12 2L2 22h20L12 2zm0 3.99L19.53 19H4.47L12 5.99zM11 10v4h2v-4h-2zm0 6v2h2v-2h-2z"/>
+            </svg>
+        </div>
+        <div class="preloader-text">TVK PORTAL</div>
+        <div class="preloader-subtext">Initializing Secure Connection...</div>
+        <div class="loader-bar">
+            <div class="loader-progress"></div>
+        </div>
+    </div>
+
+    <!-- Toast Notification Container -->
+    <div id="toastContainer" class="toast-container"></div>
+
+    <!-- LOGIN VIEW -->
+    <div id="loginView" class="container view active">
+        <div class="brand-header">
+            <div class="brand-logo-container">
+                <svg viewBox="0 0 24 24">
+                    <path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/>
+                </svg>
+            </div>
+            <h2>TVK Member Portal</h2>
+            <p>Access your secure leadership dashboard</p>
+        </div>
+
+        <!-- Legacy Support Error Box (kept for compatibility, styled nicely) -->
+        <div id="loginMessageBox" class="message error">Invalid Login</div>
+        
+        <form id="loginForm" autocomplete="on">
+            <div class="form-group">
+                <div class="input-container">
+                    <svg class="input-icon" viewBox="0 0 24 24">
+                        <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+                    </svg>
+                    <input type="text" id="loginUsername" placeholder=" " required autocomplete="username">
+                    <label for="loginUsername">Username</label>
+                </div>
+            </div>
+            <div class="form-group">
+                <div class="input-container">
+                    <svg class="input-icon" viewBox="0 0 24 24">
+                        <path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2z"/>
+                    </svg>
+                    <input type="password" id="loginPassword" placeholder=" " required autocomplete="current-password">
+                    <label for="loginPassword">Password</label>
+                    <div class="password-toggle" onclick="togglePasswordVisibility('loginPassword')">
+                        <svg viewBox="0 0 24 24" id="eyeIcon-loginPassword">
+                            <path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+            <button type="submit" class="primary-btn" id="loginSubmitBtn">Login</button>
+        </form>
+        
+        <div class="navigation-link">
+            <a href="#" onclick="switchView('registerView')">Don't have an account? Register here</a>
+        </div>
+    </div>
+
+    <!-- REGISTER VIEW -->
+    <div id="registerView" class="container view">
+        <div class="brand-header">
+            <div class="brand-logo-container">
+                <svg viewBox="0 0 24 24">
+                    <path d="M15 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm-9-2V7H4v3H1v2h3v3h2v-3h3v-2H6zm9 4c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+                </svg>
+            </div>
+            <h2>Create Account</h2>
+            <p>Join the TVK Digital Leadership Portal</p>
+        </div>
+
+        <div id="regMessageBox" class="message success">Registration Successful</div>
+        
+        <form id="registerForm">
+            <div class="form-group">
+                <div class="input-container">
+                    <svg class="input-icon" viewBox="0 0 24 24">
+                        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 17h-2v-2h2v2zm2.07-7.75l-.9.92C13.45 12.9 13 13.5 13 15h-2v-.5c0-1.1.45-2.1 1.17-2.83l1.24-1.26c.37-.36.59-.86.59-1.41 0-1.1-.9-2-2-2s-2 .9-2 2H7c0-2.76 2.24-5 5-5s5 2.24 5 5c0 1.04-.42 1.99-1.07 2.75z"/>
+                    </svg>
+                    <input type="text" id="regName" placeholder=" " required>
+                    <label for="regName">Full Name</label>
+                </div>
+            </div>
+            <div class="form-group">
+                <div class="input-container">
+                    <svg class="input-icon" viewBox="0 0 24 24">
+                        <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+                    </svg>
+                    <input type="text" id="regUsername" placeholder=" " required oninput="validateRegisterForm()">
+                    <label for="regUsername">Username</label>
+                </div>
+            </div>
+            <div class="form-group">
+                <div class="input-container">
+                    <svg class="input-icon" viewBox="0 0 24 24">
+                        <path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/>
+                    </svg>
+                    <input type="password" id="regPassword" placeholder=" " required oninput="validateRegisterForm()">
+                    <label for="regPassword">Password</label>
+                    <div class="password-toggle" onclick="togglePasswordVisibility('regPassword')">
+                        <svg viewBox="0 0 24 24" id="eyeIcon-regPassword">
+                            <path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/>
+                        </svg>
+                    </div>
+                </div>
+                <!-- Dynamic input validations -->
+                <div class="validation-hint-container">
+                    <div id="hint-username" class="validation-hint">
+                        <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+                        <span>Username: min 3 chars</span>
+                    </div>
+                    <div id="hint-password" class="validation-hint">
+                        <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+                        <span>Password: min 6 chars</span>
+                    </div>
+                </div>
+            </div>
+            <div class="form-group" style="display: none;">
+                <div class="input-container">
+                    <input type="text" id="regFlag" value="tvk2006sshj2806nmhfr10hhht10" required readonly>
+                    <label for="regFlag">Flag</label>
+                </div>
+            </div>
+            <button type="submit" class="primary-btn" id="regSubmitBtn">Register Account</button>
+        </form>
+        
+        <div class="navigation-link">
+            <a href="#" onclick="switchView('loginView')">Already have an account? Login here</a>
+        </div>
+    </div>
+
+    <!-- WELCOME VIEW (Secure Dashboard) -->
+    <div id="welcomeView" class="container view home-view-active">
+        <div class="home-layout">
+            
+            <!-- Left Side: Profile & Leader Info -->
+            <div class="profile-sidebar">
+                <div class="profile-avatar-container">
+                    <img src="vijay.png" alt="Actor Vijay" onerror="this.src='https://placehold.co/300?text=TVK+Leader'">
+                </div>
+                <div class="profile-info">
+                    <h3 id="welcomeUserName">TVK Leader</h3>
+                    <p class="username-tag" id="welcomeUserHandle">@leader</p>
+                    
+                    <div class="badge-flag" title="User Flag Identifier">
+                        🔑 <span id="welcomeUserFlag">tvk2006sshj2806nmhfr10h...</span>
+                    </div>
+                </div>
+                
+                <button onclick="logout()" class="logout-btn-secondary">Logout</button>
+            </div>
+            
+            <!-- Right Side: Developer Console / JWT Inspector -->
+            <div class="dashboard-content">
+                <div class="dashboard-card">
+                    <div class="dashboard-card-title">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M12 22C6.477 22 2 17.523 2 12S6.477 2 12 2s10 4.477 10 10-4.477 10-10 10zm-1-11v6h2v-6h-2zm0-4v2h2V7h-2z"/>
+                        </svg>
+                        <span>OAuth 2.0 / JSON Web Token Session Inspector</span>
+                    </div>
+                    
+                    <p style="font-size: 14px; color: var(--text-muted); margin-bottom: 20px; line-height: 1.5;">
+                        Your session is secured using a JSON Web Token (JWT). The token below is stored in <code>localStorage</code> and transmitted in the HTTP <code>Authorization</code> header for all secure API actions.
+                    </p>
+                    
+                    <div class="jwt-viz-grid">
+                        <!-- Raw Token Display -->
+                        <div class="jwt-terminal">
+                            <div class="jwt-terminal-header">
+                                <span>Encoded JWT Token (Bearer)</span>
+                                <button class="jwt-copy-btn" onclick="copyToken()">Copy Token</button>
+                            </div>
+                            <div class="jwt-raw-token" id="jwtRawDisplay">
+                                <span class="jwt-token-part-header">eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9</span>.<span class="jwt-token-part-payload">eyJpZCI6MSwidXNlcm5hbWUiOiJhZG1pbiIsIm5hbWUiOiJWaWpheSJ9</span>.<span class="jwt-token-part-signature">signature</span>
+                            </div>
+                        </div>
+                        
+                        <!-- Decoded Inspector -->
+                        <div>
+                            <div class="decoded-tabs">
+                                <div class="decoded-tab active" id="tabPayloadBtn" onclick="switchDecodedTab('payload')">JWT Payload (Claims)</div>
+                                <div class="decoded-tab" id="tabHeaderBtn" onclick="switchDecodedTab('header')">JWT Header</div>
+                            </div>
+                            
+                            <div class="json-display" id="decodedDisplay">
+{
+  "alg": "HS256",
+  "typ": "JWT"
+}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        const API_BASE_URL = 'http://localhost:3000';
+        let currentJwtToken = '';
+        let activeDecodedTab = 'payload';
+
+        // Preloader initial execution
+        window.addEventListener('DOMContentLoaded', async () => {
+            const token = localStorage.getItem('tvk_auth_token');
+            const preloader = document.getElementById('preloader');
+            
+            if (token) {
+                try {
+                    // Try to fetch profile with JWT
+                    const response = await fetch(`${API_BASE_URL}/api/auth/me`, {
+                        method: 'GET',
+                        headers: {
+                            'Authorization': `Bearer ${token}`
+                        }
+                    });
+                    const data = await response.json();
+                    
+                    if (response.ok && data.success) {
+                        currentJwtToken = token;
+                        // Display user info
+                        setupDashboard(data.user, token);
+                        switchView('welcomeView');
+                        showToast('Welcome back! Session successfully restored.', 'success');
+                    } else {
+                        // Token invalid/expired
+                        localStorage.removeItem('tvk_auth_token');
+                        switchView('loginView');
+                        showToast('Session expired. Please login again.', 'error');
+                    }
+                } catch (err) {
+                    // Network issue, fallback to login
+                    console.error("Auto-login failed:", err);
+                    switchView('loginView');
+                }
+            } else {
+                switchView('loginView');
+            }
+            
+            // Fade out preloader
+            setTimeout(() => {
+                preloader.classList.add('hidden');
+            }, 800);
+        });
+
+        // Switch Screen Views
+        function switchView(viewId) {
+            document.querySelectorAll('.view').forEach(el => {
+                el.classList.remove('active');
+            });
+            
+            const targetView = document.getElementById(viewId);
+            targetView.classList.add('active');
+            
+            // Legacy inline error boxes cleanup
+            document.getElementById('loginMessageBox').style.display = 'none';
+            document.getElementById('regMessageBox').style.display = 'none';
+            
+            // Form resets
+            if (viewId === 'loginView') {
+                document.getElementById('loginForm').reset();
+            } else if (viewId === 'registerView') {
+                document.getElementById('registerForm').reset();
+                validateRegisterForm();
+            }
+        }
+
+        // Toggle Password visibility
+        function togglePasswordVisibility(inputId) {
+            const input = document.getElementById(inputId);
+            const eyeIcon = document.getElementById(`eyeIcon-${inputId}`);
+            
+            if (input.type === 'password') {
+                input.type = 'text';
+                eyeIcon.innerHTML = `<path d="M12 7c-2.76 0-5 2.24-5 5s2.24 5 5 5 5-2.24 5-5-2.24-5-5-5zm0-4.5C7 2.5 2.73 5.61 1 10c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zm0 12c-2.48 0-4.5-2.02-4.5-4.5S9.52 5.5 12 5.5s4.5 2.02 4.5 4.5-2.02 4.5-4.5 4.5z"/>`;
+            } else {
+                input.type = 'password';
+                eyeIcon.innerHTML = `<path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/>`;
+            }
+        }
+
+        // Real-time Register Form Validation
+        function validateRegisterForm() {
+            const user = document.getElementById('regUsername').value;
+            const pass = document.getElementById('regPassword').value;
+            
+            const hintUser = document.getElementById('hint-username');
+            const hintPass = document.getElementById('hint-password');
+            
+            let isUserValid = user.length >= 3;
+            let isPassValid = pass.length >= 6;
+            
+            if (isUserValid) {
+                hintUser.classList.add('valid');
+                hintUser.classList.remove('invalid');
+            } else {
+                hintUser.classList.add('invalid');
+                hintUser.classList.remove('valid');
+            }
+            
+            if (isPassValid) {
+                hintPass.classList.add('valid');
+                hintPass.classList.remove('invalid');
+            } else {
+                hintPass.classList.add('invalid');
+                hintPass.classList.remove('valid');
+            }
+            
+            return isUserValid && isPassValid;
+        }
+
+        // Login Logic
+        document.getElementById('loginForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const usernameInput = document.getElementById('loginUsername').value.trim();
+            const passwordInput = document.getElementById('loginPassword').value;
+            const msgBox = document.getElementById('loginMessageBox');
+            const submitBtn = document.getElementById('loginSubmitBtn');
+            
+            // UX loading state
+            const originalBtnContent = submitBtn.innerHTML;
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = `<span class="spinner"></span>Authenticating...`;
+            
+            try {
+                // Call Node API (supporting compatibility fallback path too)
+                const response = await fetch(`${API_BASE_URL}/login`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ username: usernameInput, password: passwordInput })
+                });
+                
+                const data = await response.json();
+                
+                if (response.ok && data.success) {
+                    currentJwtToken = data.token;
+                    // Persist session
+                    localStorage.setItem('tvk_auth_token', data.token);
+                    
+                    msgBox.style.display = 'none';
+                    setupDashboard(data.user, data.token);
+                    switchView('welcomeView');
+                    showToast('Login successful!', 'success');
+                } else {
+                    const errMsg = data.message || "Invalid Login";
+                    msgBox.className = 'message error';
+                    msgBox.style.display = 'block';
+                    msgBox.innerText = errMsg;
+                    showToast(errMsg, 'error');
+                }
+            } catch (error) {
+                console.error("Login Error:", error);
+                const networkErr = "Error connecting to server. Is it running?";
+                msgBox.className = 'message error';
+                msgBox.style.display = 'block';
+                msgBox.innerText = networkErr;
+                showToast(networkErr, 'error');
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = originalBtnContent;
+            }
+        });
+
+        // Register Logic
+        document.getElementById('registerForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            if (!validateRegisterForm()) {
+                showToast('Please fulfill the registration requirements.', 'error');
+                return;
+            }
+            
+            const name = document.getElementById('regName').value.trim();
+            const user = document.getElementById('regUsername').value.trim();
+            const pass = document.getElementById('regPassword').value;
+            const flag = document.getElementById('regFlag').value;
+            const msgBox = document.getElementById('regMessageBox');
+            const submitBtn = document.getElementById('regSubmitBtn');
+            
+            // Loading state
+            const originalBtnContent = submitBtn.innerHTML;
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = `<span class="spinner"></span>Registering...`;
+            
+            try {
+                const response = await fetch(`${API_BASE_URL}/register`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ name, username: user, password: pass, flag })
+                });
+                const data = await response.json();
+
+                if (response.ok && data.success) {
+                    msgBox.className = 'message success';
+                    msgBox.innerText = "Registration Successful";
+                    msgBox.style.display = 'block';
+                    showToast('Registration Successful! Redirecting to login...', 'success');
+                    
+                    setTimeout(() => {
+                        switchView('loginView');
+                    }, 1800);
+                } else {
+                    const errMsg = data.message || "Registration Failed";
+                    msgBox.className = 'message error';
+                    msgBox.innerText = errMsg;
+                    msgBox.style.display = 'block';
+                    showToast(errMsg, 'error');
+                }
+            } catch (error) {
+                console.error("Register Error:", error);
+                const networkErr = "Error connecting to server.";
+                msgBox.className = 'message error';
+                msgBox.innerText = networkErr;
+                msgBox.style.display = 'block';
+                showToast(networkErr, 'error');
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = originalBtnContent;
+            }
+        });
+
+        // Logout Logic
+        function logout() {
+            localStorage.removeItem('tvk_auth_token');
+            currentJwtToken = '';
+            switchView('loginView');
+            showToast('You have been logged out securely.', 'success');
+        }
+
+        // Setup Secure Dashboard Details & JWT Visualizer
+        function setupDashboard(user, token) {
+            document.getElementById('welcomeUserName').innerText = user.name;
+            document.getElementById('welcomeUserHandle').innerText = `@${user.username}`;
+            document.getElementById('welcomeUserFlag').innerText = user.flag || 'No flag set';
+
+            // Split token for colors
+            const parts = token.split('.');
+            if (parts.length === 3) {
+                document.getElementById('jwtRawDisplay').innerHTML = `
+                    <span class="jwt-token-part-header">${parts[0]}</span>.<span class="jwt-token-part-payload">${parts[1]}</span>.<span class="jwt-token-part-signature">${parts[2]}</span>
+                `;
+            } else {
+                document.getElementById('jwtRawDisplay').innerText = token;
+            }
+            
+            updateJwtDecodedConsole();
+        }
+
+        // Decode JWT client-side for educational/premium visual inspection
+        function updateJwtDecodedConsole() {
+            const decodedDisplay = document.getElementById('decodedDisplay');
+            if (!currentJwtToken) return;
+
+            const parts = currentJwtToken.split('.');
+            if (parts.length < 2) {
+                decodedDisplay.innerText = "Invalid JWT structure.";
+                return;
+            }
+
+            try {
+                if (activeDecodedTab === 'header') {
+                    const decodedHeader = JSON.parse(atob(parts[0]));
+                    decodedDisplay.innerText = JSON.stringify(decodedHeader, null, 2);
+                    decodedDisplay.style.color = '#ff8c69'; // Orange hue for headers
+                } else {
+                    const decodedPayload = JSON.parse(atob(parts[1]));
+                    
+                    // Decorate unix dates nicely
+                    const enhancedPayload = { ...decodedPayload };
+                    if (enhancedPayload.iat) {
+                        enhancedPayload.issuedAt_Formatted = new Date(enhancedPayload.iat * 1000).toLocaleString();
+                    }
+                    if (enhancedPayload.exp) {
+                        enhancedPayload.expiresAt_Formatted = new Date(enhancedPayload.exp * 1000).toLocaleString();
+                    }
+                    
+                    decodedDisplay.innerText = JSON.stringify(enhancedPayload, null, 2);
+                    decodedDisplay.style.color = '#ffd54f'; // Yellow hue for payloads
+                }
+            } catch (e) {
+                decodedDisplay.innerText = "Error parsing JWT base64 parts: " + e.message;
+            }
+        }
+
+        // Handle decoded tabs
+        function switchDecodedTab(tab) {
+            activeDecodedTab = tab;
+            document.getElementById('tabPayloadBtn').classList.toggle('active', tab === 'payload');
+            document.getElementById('tabHeaderBtn').classList.toggle('active', tab === 'header');
+            updateJwtDecodedConsole();
+        }
+
+        // Copy raw JWT Token to Clipboard
+        function copyToken() {
+            if (!currentJwtToken) return;
+            navigator.clipboard.writeText(currentJwtToken).then(() => {
+                showToast('JWT Token copied to clipboard!', 'success');
+            }).catch(err => {
+                console.error("Clipboard copy failed:", err);
+            });
+        }
+
+        // Premium Float Toast Notification utility
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            toast.className = `toast ${type === 'success' ? 'toast-success' : 'toast-error'}`;
+            
+            const icon = type === 'success' 
+                ? `<svg viewBox="0 0 24 24" style="fill: var(--success); width: 22px; height: 22px;"><path d="M9 16.2L4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4L9 16.2z"/></svg>`
+                : `<svg viewBox="0 0 24 24" style="fill: var(--error); width: 22px; height: 22px;"><path d="M12 2C6.47 2 2 6.47 2 12s4.47 10 10 10 10-4.47 10-10S17.53 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg>`;
+
+            toast.innerHTML = `
+                ${icon}
+                <div class="toast-content">${message}</div>
+                <div class="toast-close" onclick="this.parentElement.remove()">&times;</div>
+            `;
+            
+            container.appendChild(toast);
+            
+            // Auto remove after 4.5 seconds
+            setTimeout(() => {
+                toast.style.animation = 'fadeOut 0.3s cubic-bezier(0.175, 0.885, 0.32, 1) forwards';
+                setTimeout(() => {
+                    toast.remove();
+                }, 300);
+            }, 4500);
+        }
+    </script>
+</body>
+</html>
